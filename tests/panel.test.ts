@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { fakeBrowser } from 'wxt/testing/fake-browser';
-import { favoritesItem, recentItem } from '../src/lib/storage';
+import { favoritesItem, getSettings, recentItem, updateSettings } from '../src/lib/storage';
 import type { Favorite } from '../src/lib/types';
 import { HOST_TAG, mountPanel } from '../src/ui/panel';
 
@@ -86,7 +86,13 @@ describe('Mój Skąpiec panel', () => {
     root.querySelector<HTMLButtonElement>('.launcher')!.click();
     expect(root.querySelector('.empty')?.textContent).toContain('Brak ulubionych');
     const tabs = [...root.querySelectorAll<HTMLButtonElement>('.tab')];
-    expect(tabs.map((t) => t.firstChild?.textContent)).toEqual(['Ulubione', 'Alerty', 'Wyszukiwania', 'Ostatnie']);
+    expect(tabs.map((t) => t.firstChild?.textContent || t.getAttribute('aria-label'))).toEqual([
+      'Ulubione',
+      'Alerty',
+      'Wyszukiwania',
+      'Ostatnie',
+      'Ustawienia',
+    ]);
     tabs[3]!.click();
     expect(root.querySelector('.empty')?.textContent).toContain('Historia jest pusta');
   });
@@ -139,5 +145,50 @@ describe('panel position', () => {
     mountPanel(ac.signal);
     const css = shadow().root.querySelector('style')!.textContent!;
     expect(css).not.toMatch(/^\s*transform\s*:/m);
+  });
+});
+
+describe('settings tab', () => {
+  async function openSettings() {
+    mountPanel(ac.signal);
+    await tick();
+    const { root } = shadow();
+    root.querySelector<HTMLButtonElement>('.launcher')!.click();
+    root.querySelector<HTMLButtonElement>('.tab--icon')!.click();
+    return root;
+  }
+
+  it('saves a valid email to sync settings', async () => {
+    const root = await openSettings();
+    const email = root.querySelector<HTMLInputElement>('#skp-plus-email')!;
+    email.value = 'jan@example.pl';
+    email.dispatchEvent(new Event('change'));
+    await tick();
+    await tick();
+    expect((await getSettings()).email).toBe('jan@example.pl');
+    expect(root.querySelector('.field__status')?.textContent).toBe('Zapisano ✓');
+    // pole nie jest przebudowywane po zapisie (zachowuje fokus)
+    expect(root.querySelector('#skp-plus-email')).toBe(email);
+  });
+
+  it('rejects an invalid email', async () => {
+    const root = await openSettings();
+    const email = root.querySelector<HTMLInputElement>('#skp-plus-email')!;
+    email.value = 'jan@';
+    email.dispatchEvent(new Event('change'));
+    await tick();
+    expect((await getSettings()).email).toBe('');
+    expect(root.querySelector('.field__status--error')).not.toBeNull();
+  });
+
+  it('shows stored values and toggles auto-fill', async () => {
+    await updateSettings({ email: 'a@b.pl' });
+    const root = await openSettings();
+    expect(root.querySelector<HTMLInputElement>('#skp-plus-email')!.value).toBe('a@b.pl');
+    const box = root.querySelector<HTMLInputElement>('#skp-plus-autofill')!;
+    expect(box.checked).toBe(true);
+    box.click();
+    await tick();
+    expect((await getSettings()).autoFillEmail).toBe(false);
   });
 });

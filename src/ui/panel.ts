@@ -1,5 +1,15 @@
 import { SEL } from '../lib/selectors';
-import { alertsItem, favoritesItem, recentItem, savedSearchesItem, updateList } from '../lib/storage';
+import {
+  alertsItem,
+  favoritesItem,
+  getSettings,
+  recentItem,
+  savedSearchesItem,
+  settingsItem,
+  updateList,
+  updateSettings,
+} from '../lib/storage';
+import { DEFAULT_SETTINGS } from '../lib/types';
 import { h, trusted } from './dom';
 import { icon } from './icons';
 import panelCss from './panel.css?inline';
@@ -44,16 +54,18 @@ export function mountPanel(signal: AbortSignal): void {
 
   // ---------- Stan ----------
   let activeTab: TabId = 'favorites';
-  let data: PanelData = { favorites: [], alerts: [], searches: [], recent: [] };
+  let data: PanelData = { favorites: [], alerts: [], searches: [], recent: [], settings: DEFAULT_SETTINGS };
 
   const actions: PanelActions = {
     removeFavorite: (id) => void updateList(favoritesItem, (l) => l.filter((x) => x.id !== id)),
     removeAlert: (id) => void updateList(alertsItem, (l) => l.filter((x) => x.id !== id)),
     removeSearch: (id) => void updateList(savedSearchesItem, (l) => l.filter((x) => x.id !== id)),
     clearRecent: () => void recentItem.setValue([]),
+    updateSettings: async (patch) => void (await updateSettings(patch)),
   };
 
-  function render() {
+  /** `body: false` — nie przebudowuj treści (np. żeby pole w ustawieniach nie straciło fokusu). */
+  function render({ body: rebuildBody = true } = {}) {
     const favCount = data.favorites.length;
     badge.textContent = String(favCount);
     badge.hidden = favCount === 0;
@@ -73,18 +85,37 @@ export function mountPanel(signal: AbortSignal): void {
         });
         return btn;
       }),
+      settingsTab(),
     );
-    if (isOpen()) body.replaceChildren(tabView(activeTab, data, actions));
+    if (isOpen() && rebuildBody) body.replaceChildren(tabView(activeTab, data, actions));
+  }
+
+  function settingsTab() {
+    const btn = h('button', {
+      type: 'button',
+      class: 'tab tab--icon',
+      role: 'tab',
+      title: 'Ustawienia',
+      'aria-label': 'Ustawienia',
+      'aria-selected': String(activeTab === 'settings'),
+    });
+    btn.append(trusted('span', 'icon', icon('settings', 18)));
+    btn.addEventListener('click', () => {
+      activeTab = 'settings';
+      render();
+    });
+    return btn;
   }
 
   async function load() {
-    const [favorites, alerts, searches, recent] = await Promise.all([
+    const [favorites, alerts, searches, recent, settings] = await Promise.all([
       favoritesItem.getValue(),
       alertsItem.getValue(),
       savedSearchesItem.getValue(),
       recentItem.getValue(),
+      getSettings(),
     ]);
-    data = { favorites, alerts, searches, recent };
+    data = { favorites, alerts, searches, recent, settings };
     render();
   }
 
@@ -93,6 +124,10 @@ export function mountPanel(signal: AbortSignal): void {
     alertsItem.watch((v) => ((data = { ...data, alerts: v }), render())),
     savedSearchesItem.watch((v) => ((data = { ...data, searches: v }), render())),
     recentItem.watch((v) => ((data = { ...data, recent: v }), render())),
+    settingsItem.watch((v) => {
+      data = { ...data, settings: { ...DEFAULT_SETTINGS, ...v } };
+      render({ body: activeTab !== 'settings' });
+    }),
   ];
 
   // ---------- Otwieranie / zamykanie ----------

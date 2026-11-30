@@ -1,0 +1,31 @@
+<!--
+  Odtworzone z kodu chunka 1942.b0bff3.js (React, nie z wyrenderowanej strony) — patrz docs/DOM.md.
+  Formularz alertu pojawia się dopiero w modalu, więc nie ma go w SSR HTML.
+-->
+<form class="price-alert-form">
+  <div class="price-alert-form__content">
+    <div class="content-ranges">
+      <div class="form-radio"><input value="1709.05" class="radio" id="radio-0" name="priceRange" type="radio" hidden checked /><label class="radio-label" for="radio-0"></label></div>
+      <div class="form-radio"><input value="custom" class="radio" id="radio-3" name="priceRange" type="radio" hidden /><label class="radio-label" for="radio-3"></label></div>
+    </div>
+    <div class="content-custom-ranges content-custom-ranges--hidden">
+      <div class="form-input"><input name="price" class="input input--small" type="text" id="10" placeholder=" " autocomplete="on" aria-label="price" value="1709.05" /><label class="input-label input-label--small" data-label="Oczekiwana cena w zł"></label></div>
+    </div>
+    <div class="form-input"><input name="email" class="input input--small" type="text" id="11" placeholder=" " autocomplete="on" aria-label="email" /><label class="input-label input-label--small" data-label="Twój adres e-mail"></label></div>
+  </div>
+  <div><button type="submit" class="button button--primary button--md button--fw-500 gtm_ua_ph_submit" disabled>Ustaw alert</button></div>
+</form>
+
+<form class="price-alert-form-old">
+  <div class="price-alert-form-old__content">
+    <label>Twój e-mail:<input name="email" class="" type="email" aria-label="email" /></label>
+    <div><label>Oczekiwana cena:<input name="price" type="text" aria-label="price" max="1799" min="1" value="1619" /></label><span>zł</span></div>
+  </div>
+  <button type="submit" class="button button--primary gtm_ua_ph_submit">Powiadom mnie</button>
+</form>
+
+<form class="newsletter-form">
+  <div class="newsletter-form__container">
+    <div class="form-input"><input name="email" class="input" type="email" id="12" placeholder=" " aria-label="email" /></div>
+  </div>
+</form>

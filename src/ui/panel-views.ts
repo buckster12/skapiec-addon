@@ -1,16 +1,17 @@
 import { formatPrice } from '../lib/parse';
-import type { AlertStatus, Favorite, PriceAlert, RecentItem, SavedSearch } from '../lib/types';
+import type { AlertStatus, Favorite, PriceAlert, RecentItem, SavedSearch, Settings } from '../lib/types';
 import { h, trusted } from './dom';
 import { formatDate, relativeTime } from './format';
 import { icon } from './icons';
 
-export type TabId = 'favorites' | 'alerts' | 'searches' | 'recent';
+export type TabId = 'favorites' | 'alerts' | 'searches' | 'recent' | 'settings';
 
 export interface PanelData {
   favorites: Favorite[];
   alerts: PriceAlert[];
   searches: SavedSearch[];
   recent: RecentItem[];
+  settings: Settings;
 }
 
 export interface PanelActions {
@@ -18,9 +19,11 @@ export interface PanelActions {
   removeAlert(id: string): void;
   removeSearch(id: string): void;
   clearRecent(): void;
+  updateSettings(patch: Partial<Settings>): Promise<void>;
 }
 
-export const TABS: { id: TabId; label: string; count: (d: PanelData) => number }[] = [
+/** Zakładki z listami; zakładka ustawień (⚙) jest osobno, bez licznika. */
+export const TABS: { id: Exclude<TabId, 'settings'>; label: string; count: (d: PanelData) => number }[] = [
   { id: 'favorites', label: 'Ulubione', count: (d) => d.favorites.length },
   { id: 'alerts', label: 'Alerty', count: (d) => d.alerts.filter((a) => a.status !== 'removed').length },
   { id: 'searches', label: 'Wyszukiwania', count: (d) => d.searches.length },
@@ -192,6 +195,63 @@ export function recentView(list: RecentItem[], actions: PanelActions): HTMLEleme
   );
 }
 
+const EMAIL_RE = /^\S+@\S+\.\S+$/; // ten sam wzorzec co w formularzu Skąpca
+
+export function settingsView(settings: Settings, actions: PanelActions): HTMLElement {
+  const status = h('span', { class: 'field__status', 'aria-live': 'polite' });
+  const email = h('input', {
+    type: 'email',
+    class: 'input',
+    id: 'skp-plus-email',
+    value: settings.email,
+    placeholder: 'np. jan@example.pl',
+    autocomplete: 'email',
+  });
+  const saveEmail = async () => {
+    const value = email.value.trim();
+    if (value && !EMAIL_RE.test(value)) {
+      status.textContent = 'Niepoprawny adres e-mail';
+      status.className = 'field__status field__status--error';
+      return;
+    }
+    if (value === settings.email) return;
+    await actions.updateSettings({ email: value });
+    settings = { ...settings, email: value };
+    status.textContent = value ? 'Zapisano ✓' : 'Usunięto';
+    status.className = 'field__status field__status--ok';
+  };
+  email.addEventListener('change', () => void saveEmail());
+  email.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') void saveEmail();
+  });
+
+  const autoFill = h('input', { type: 'checkbox', id: 'skp-plus-autofill', checked: settings.autoFillEmail });
+  autoFill.addEventListener('change', () => void actions.updateSettings({ autoFillEmail: autoFill.checked }));
+
+  return h(
+    'div',
+    { class: 'settings' },
+    h(
+      'div',
+      { class: 'field' },
+      h('label', { class: 'field__label', for: 'skp-plus-email' }, 'Adres e-mail do alertów cenowych'),
+      email,
+      status,
+    ),
+    h(
+      'label',
+      { class: 'check' },
+      autoFill,
+      h(
+        'span',
+        {},
+        'Automatycznie wpisuj e-mail w formularzu alertu cenowego',
+        h('small', {}, 'Formularz nigdy nie jest wysyłany automatycznie.'),
+      ),
+    ),
+  );
+}
+
 export function tabView(tab: TabId, data: PanelData, actions: PanelActions): HTMLElement {
   switch (tab) {
     case 'favorites':
@@ -202,5 +262,7 @@ export function tabView(tab: TabId, data: PanelData, actions: PanelActions): HTM
       return searchesView(data.searches, actions);
     case 'recent':
       return recentView(data.recent, actions);
+    case 'settings':
+      return settingsView(data.settings, actions);
   }
 }
