@@ -24,21 +24,22 @@ Projekt na własny użytek (lokalna przeglądarka: Firefox, opcjonalnie Chrome).
 
 - Brak backendu i telemetrii; dane w `browser.storage.local` (dane) i `browser.storage.sync` (ustawienia).
 - Minimalne uprawnienia: `storage` + content script tylko dla `skapiec.pl`.
-- Selektory DOM w jednym miejscu, oparte na rzeczywistym DOM-ie — patrz [docs/DOM.md](docs/DOM.md).
+- Selektory DOM w jednym miejscu (`src/lib/selectors.ts`), oparte na rzeczywistym DOM-ie — patrz [docs/DOM.md](docs/DOM.md).
 - Interfejs po polsku, wygląd zgodny z natywnym UI Skąpca.
 - Import/eksport danych w JSON.
 
 ## Plan prac
 
 1. ✅ Szkielet projektu (WXT, TypeScript, ESLint, Vitest), pusty content script, build Firefox/Chrome.
-2. Warstwa danych: typy, storage, centralne selektory.
-3. Ulubione.
-4. Automatyczny e-mail.
-5. Moje alerty.
-6. Zapisane wyszukiwania + popup.
-7. Ostatnio oglądane.
-8. Panel opcji, import/eksport JSON.
-9. Buildy produkcyjne, instalacja w przeglądarce.
+2. ✅ Warstwa danych: typy, storage, centralne selektory, parsowanie produktów (testy na fixture'ach z prawdziwego HTML).
+3. Panel „Mój Skąpiec”: przycisk w nagłówku strony, przechodzący w pływający przycisk w prawym górnym rogu po przewinięciu; rozwijany panel z zakładkami Ulubione / Alerty / Wyszukiwania / Ostatnie.
+4. Ulubione.
+5. Automatyczny e-mail.
+6. Moje alerty.
+7. Zapisane wyszukiwania + popup.
+8. Ostatnio oglądane.
+9. Strona opcji, import/eksport JSON.
+10. Buildy produkcyjne, instalacja w przeglądarce.
 
 ## Rozwój
 
