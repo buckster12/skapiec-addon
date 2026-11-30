@@ -1,6 +1,7 @@
 import { initAlerts } from '../modules/alerts';
 import { initAutoEmail } from '../modules/auto-email';
 import { initFavorites } from '../modules/favorites';
+import { initSavedSearches } from '../modules/saved-searches';
 import { mountPanel } from '../ui/panel';
 
 export default defineContentScript({
@@ -14,5 +15,6 @@ export default defineContentScript({
     void initFavorites(ctx.signal);
     void initAutoEmail(ctx.signal);
     void initAlerts(ctx.signal);
+    void initSavedSearches(ctx.signal);
   },
 });

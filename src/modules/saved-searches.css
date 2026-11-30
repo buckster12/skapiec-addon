@@ -1,0 +1,50 @@
+/* Przycisk „Zapisz wyszukiwanie” w nagłówku wyników (obok „Produkty: 1 - 20 z …”). */
+.search-page__header--left:has(.skp-plus-save-search) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.skp-plus-save-search {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  margin: 0 0 0 auto;
+  padding: 0 12px;
+  border: 1px solid #0c6ff9;
+  border-radius: 8px;
+  background: transparent;
+  color: #0c6ff9;
+  cursor: pointer;
+  font-family: Lato, Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  transition:
+    color 0.15s,
+    border-color 0.15s,
+    background 0.15s;
+}
+
+.skp-plus-save-search:hover {
+  border-color: #084690;
+  color: #084690;
+}
+
+.skp-plus-save-search[aria-pressed='true'] {
+  border-color: #084690;
+  background: #084690;
+  color: #fff;
+}
+
+.skp-plus-save-search__icon {
+  display: inline-flex;
+  line-height: 0;
+}
+
+.skp-plus-save-search[aria-pressed='true'] .skp-plus-save-search__icon svg {
+  fill: currentColor;
+}

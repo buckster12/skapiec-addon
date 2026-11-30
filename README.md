@@ -11,7 +11,7 @@ Projekt na własny użytek (lokalna przeglądarka: Firefox, opcjonalnie Chrome).
 | 1 | **Ulubione** — dodawanie/usuwanie produktów z listy wyników i strony produktu, osobna lista | ✅ |
 | 2 | **Automatyczny e-mail** — uzupełnianie adresu w formularzu alertu cenowego (bez wysyłania) | ✅ |
 | 3 | **Moje alerty** — lokalny rejestr utworzonych alertów cenowych | ✅ |
-| 4 | **Zapisane wyszukiwania** — szybki dostęp z popupu | ⏳ |
+| 4 | **Zapisane wyszukiwania** — szybki dostęp z popupu | ✅ |
 | 5 | **Ostatnio oglądane** — historia odwiedzonych produktów (z możliwością wyłączenia) | ⏳ |
 
 ## Stack
@@ -36,7 +36,7 @@ Projekt na własny użytek (lokalna przeglądarka: Firefox, opcjonalnie Chrome).
 4. ✅ Ulubione — ♡ na kartach (siatka i lista), przycisk na stronie produktu, ostatnia znana cena.
 5. ✅ Automatyczny e-mail — ustawienia (⚙) w panelu, wypełnianie obu wariantów formularza alertu, bez wysyłania.
 6. ✅ Moje alerty — zapis po wysłaniu formularza, potwierdzenie/usunięcie z linku w mailu, plakietka przy „Historia cen”.
-7. Zapisane wyszukiwania + popup.
+7. ✅ Zapisane wyszukiwania + popup — przycisk „Zapisz wyszukiwanie” na stronie wyników, popup z wyszukiwarką i tymi samymi zakładkami co panel.
 8. Ostatnio oglądane.
 9. Strona opcji, import/eksport JSON.
 10. Buildy produkcyjne, instalacja w przeglądarce.

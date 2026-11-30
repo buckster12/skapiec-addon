@@ -1,7 +1,7 @@
 // Uruchamia prawdziwego Firefoksa (headless, tymczasowy profil) z rozszerzeniem z .output/firefox-mv3
 // i otwiera podany URL skapiec.pl. Wypisuje logi konsoli i stan UI rozszerzenia.
 //
-//   npm run build:firefox && node scripts/e2e-firefox.mjs <url> [--wait=ms] [--headful]
+//   npm run build:firefox && node scripts/e2e-firefox.mjs <url> [--wait=ms] [--click=<css>]... [--headful]
 //
 // Zmienna FIREFOX_BIN nadpisuje ścieżkę do Firefoksa.
 import { existsSync } from 'node:fs';
@@ -12,6 +12,7 @@ const args = process.argv.slice(2);
 const url = args.find((a) => !a.startsWith('--')) ?? 'https://www.skapiec.pl/';
 const waitMs = Number(args.find((a) => a.startsWith('--wait='))?.split('=')[1] ?? 4000);
 const headless = !args.includes('--headful');
+const clicks = args.filter((a) => a.startsWith('--click=')).map((a) => a.slice('--click='.length));
 const firefox = process.env.FIREFOX_BIN ?? '/Applications/Firefox.app/Contents/MacOS/firefox';
 const extPath = resolve('.output/firefox-mv3');
 
@@ -35,6 +36,15 @@ try {
   page.on('pageerror', (e) => console.log('[pageerror]', e.message));
   await page.goto(url, { waitUntil: 'domcontentloaded' });
   await new Promise((r) => setTimeout(r, waitMs));
+  for (const sel of clicks) {
+    const ok = await page.evaluate((s) => {
+      const el = document.querySelector(s);
+      el?.click();
+      return !!el;
+    }, sel);
+    console.log(`click ${sel}:`, ok ? 'ok' : 'NOT FOUND');
+    await new Promise((r) => setTimeout(r, 500));
+  }
 
   const state = await page.evaluate(() => {
     const host = document.querySelector('skapiec-plus-panel');
@@ -48,6 +58,8 @@ try {
       tabs: [...(root?.querySelectorAll('.tab') ?? [])].map((t) => t.textContent),
       alertBadge: document.querySelector('.skp-plus-alert-badge')?.textContent,
       favButtons: document.querySelectorAll('.skp-plus-fav').length,
+      saveSearch: document.querySelector('.skp-plus-save-search')?.textContent,
+      saveSearchPlacement: document.querySelector('.skp-plus-save-search')?.parentElement?.className,
     };
   });
   // Zawartość każdej zakładki panelu.

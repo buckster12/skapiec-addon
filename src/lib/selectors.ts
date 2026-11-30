@@ -8,6 +8,8 @@ export const SEL = {
     partial: 'header.header .header__partial',
     searchForm: 'form.search-content__form',
     searchInput: 'form.search-content__form input[name="query"]',
+    /** Wybrana kategoria w wyszukiwarce (np. „Telefony komórkowe”). */
+    searchCategory: 'form.search-content__form .search-categories .dropdown__placeholder',
   },
 
   /** Karty produktów na listach (wyszukiwarka, kategorie). */

@@ -1,0 +1,84 @@
+/* Popup rozszerzenia — dzieli style list z panelem (ui/panel.css). */
+:root {
+  --primary: #0c6ff9;
+  --secondary: #084690;
+  --text: #1c2839;
+  --muted: #6e7687;
+  --border: #d3d7de;
+  --bg: #f7f8fa;
+  --red: #da3c0c;
+  --green: #3e9b29;
+  --yellow: #ffcf00;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  width: 380px;
+  font-family: Lato, Arial, sans-serif;
+  font-size: 14px;
+  color: var(--text);
+  background: #fff;
+}
+
+#app {
+  display: flex;
+  flex-direction: column;
+  max-height: 580px;
+}
+
+.panel__body {
+  min-height: 120px;
+  max-height: 440px;
+}
+
+.popup-header {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 16px;
+  background: var(--secondary);
+}
+
+.popup-header__title {
+  margin: 0;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.popup-search {
+  display: flex;
+}
+
+.popup-search__input {
+  flex: 1;
+  min-width: 0;
+  height: 38px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 8px 0 0 8px;
+  outline: none;
+  color: var(--text);
+  font: inherit;
+}
+
+.popup-search__submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  border: 0;
+  border-radius: 0 8px 8px 0;
+  background: var(--yellow);
+  color: var(--secondary);
+  cursor: pointer;
+}
+
+.popup-search__submit:hover {
+  filter: brightness(0.95);
+}
