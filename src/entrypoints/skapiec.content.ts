@@ -1,8 +1,12 @@
+import { mountPanel } from '../ui/panel';
+
 export default defineContentScript({
   matches: ['https://www.skapiec.pl/*', 'https://skapiec.pl/*'],
   runAt: 'document_idle',
-  main() {
-    // Znacznik do weryfikacji, że content script działa — moduły funkcji dojdą w kolejnych etapach.
+  main(ctx) {
     document.documentElement.dataset.skapiecPlus = 'ready';
+
+    // AbortSignal WXT — sprząta przy przeładowaniu/odinstalowaniu rozszerzenia.
+    mountPanel(ctx.signal);
   },
 });

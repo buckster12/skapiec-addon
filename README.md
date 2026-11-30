@@ -32,7 +32,7 @@ Projekt na własny użytek (lokalna przeglądarka: Firefox, opcjonalnie Chrome).
 
 1. ✅ Szkielet projektu (WXT, TypeScript, ESLint, Vitest), pusty content script, build Firefox/Chrome.
 2. ✅ Warstwa danych: typy, storage, centralne selektory, parsowanie produktów (testy na fixture'ach z prawdziwego HTML).
-3. Panel „Mój Skąpiec”: przycisk w nagłówku strony, przechodzący w pływający przycisk w prawym górnym rogu po przewinięciu; rozwijany panel z zakładkami Ulubione / Alerty / Wyszukiwania / Ostatnie.
+3. ✅ Panel „Mój Skąpiec”: przycisk w nagłówku strony, przechodzący w pływający przycisk w prawym górnym rogu po przewinięciu; rozwijany panel z zakładkami Ulubione / Alerty / Wyszukiwania / Ostatnie.
 4. Ulubione.
 5. Automatyczny e-mail.
 6. Moje alerty.
