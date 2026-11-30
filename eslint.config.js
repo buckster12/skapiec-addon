@@ -12,6 +12,10 @@ export default tseslint.config(
     },
   },
   {
+    files: ['scripts/**/*.mjs', '*.config.{js,ts}'],
+    languageOptions: { globals: { ...globals.node } },
+  },
+  {
     files: ['src/entrypoints/**/*.ts'],
     languageOptions: {
       // Auto-importy WXT (defineContentScript, browser, …)
