@@ -1,3 +1,4 @@
+import { initFavorites } from '../modules/favorites';
 import { mountPanel } from '../ui/panel';
 
 export default defineContentScript({
@@ -8,5 +9,6 @@ export default defineContentScript({
 
     // AbortSignal WXT — sprząta przy przeładowaniu/odinstalowaniu rozszerzenia.
     mountPanel(ctx.signal);
+    void initFavorites(ctx.signal);
   },
 });

@@ -26,7 +26,7 @@ export const SEL = {
     name: '.product-top-section h1.name',
     image: '.product-top-section .image img',
     info: '.product-top-section .main__info',
-    rating: '.product-top-section .product-top-section__rating',
+    rating: '.product-top-section__rating',
     /** Ceny ofert na liście — bierzemy minimum. */
     offerPrices: '.product-offer__pricing-and-cta__price',
     /** Promowana oferta — fallback, gdy lista ofert jeszcze się nie wyrenderowała. */

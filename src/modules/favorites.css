@@ -1,0 +1,90 @@
+/* Przyciski „ulubione” wstrzykiwane w DOM Skąpca. Wszystkie klasy z prefiksem skp-plus-. */
+
+.skp-plus-relative {
+  position: relative;
+}
+
+.skp-plus-fav {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+  border: 0;
+  cursor: pointer;
+  font-family: Lato, Arial, sans-serif;
+  line-height: 1;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.skp-plus-fav__icon {
+  display: inline-flex;
+  line-height: 0;
+}
+
+.skp-plus-fav__icon svg {
+  transition:
+    fill 0.15s,
+    transform 0.15s;
+}
+
+.skp-plus-fav[aria-pressed='true'] .skp-plus-fav__icon {
+  color: #da3c0c;
+}
+
+.skp-plus-fav[aria-pressed='true'] .skp-plus-fav__icon svg {
+  fill: currentColor;
+}
+
+.skp-plus-fav:active .skp-plus-fav__icon svg {
+  transform: scale(0.85);
+}
+
+/* ---- Karta na liście: okrągły przycisk w prawym górnym rogu, nad linkiem-nakładką ---- */
+.skp-plus-fav--card {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 3;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0.125rem 0.5rem rgb(8 70 145 / 0.18);
+  color: #6e7687;
+  transition:
+    color 0.15s,
+    box-shadow 0.15s;
+}
+
+.skp-plus-fav--card:hover {
+  color: #0c6ff9;
+  box-shadow: 0 0.25rem 0.75rem rgb(8 70 145 / 0.28);
+}
+
+/* ---- Strona produktu: przycisk jak natywny .button--transparent ---- */
+.skp-plus-fav--page {
+  height: 40px;
+  margin: 12px 0 4px;
+  padding: 0 16px;
+  border: 1px solid #0c6ff9;
+  border-radius: 8px;
+  background: transparent;
+  color: #0c6ff9;
+  font-size: 14px;
+  font-weight: 500;
+  transition:
+    color 0.15s,
+    border-color 0.15s;
+}
+
+.skp-plus-fav--page:hover {
+  border-color: #084690;
+  color: #084690;
+}
+
+.skp-plus-fav--page[aria-pressed='true'] {
+  border-color: #da3c0c;
+  color: #da3c0c;
+}
