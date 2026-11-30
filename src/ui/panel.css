@@ -51,7 +51,7 @@ button {
   gap: 8px;
   height: 40px;
   padding: 0 14px;
-  border: 1px solid rgb(255 255 255 / 0.5);
+  border: 2px solid var(--yellow);
   border-radius: 8px;
   background: transparent;
   color: #fff;
@@ -65,12 +65,10 @@ button {
 
 .launcher:hover,
 .launcher[aria-expanded='true'] {
-  border-color: #fff;
   background: rgb(255 255 255 / 0.12);
 }
 
 :host([data-mode='floating']) .launcher {
-  border-color: transparent;
   background: var(--secondary);
   box-shadow: 0 0.5rem 1.25rem rgb(8 70 145 / 0.25);
 }
