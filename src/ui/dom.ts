@@ -27,11 +27,3 @@ export function h<K extends keyof HTMLElementTagNameMap>(
   }
   return el;
 }
-
-/** Element z zaufanym (stałym) markupem — tylko dla ikon z icons.ts. */
-export function trusted(tag: keyof HTMLElementTagNameMap, className: string, html: string): HTMLElement {
-  const el = document.createElement(tag);
-  el.className = className;
-  el.innerHTML = html;
-  return el;
-}

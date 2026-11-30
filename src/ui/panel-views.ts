@@ -1,8 +1,8 @@
 import { formatPrice } from '../lib/parse';
 import type { AlertStatus, Favorite, PriceAlert, RecentItem, SavedSearch, Settings } from '../lib/types';
-import { h, trusted } from './dom';
+import { h } from './dom';
 import { formatDate, relativeTime } from './format';
-import { icon } from './icons';
+import { iconSpan } from './icons';
 
 export type TabId = 'favorites' | 'alerts' | 'searches' | 'recent' | 'settings';
 
@@ -42,7 +42,7 @@ function empty(text: string): HTMLElement {
 
 function removeButton(title: string, onClick: () => void): HTMLButtonElement {
   const btn = h('button', { type: 'button', class: 'icon-btn', title, 'aria-label': title });
-  btn.append(trusted('span', 'icon', icon('x', 16)));
+  btn.append(iconSpan('icon', 'x', 16));
   btn.addEventListener('click', (e) => {
     e.preventDefault();
     e.stopPropagation();
@@ -117,7 +117,7 @@ export function alertsView(list: PriceAlert[], actions: PanelActions): HTMLEleme
             h(
               'span',
               { class: 'item__body' },
-              h('span', { class: 'item__name', title: a.productName }, a.productName),
+              h('span', { class: 'item__name', title: a.productName }, a.productName || `Produkt #${a.productId}`),
               h(
                 'span',
                 { class: 'item__meta' },
@@ -147,7 +147,7 @@ export function searchesView(list: SavedSearch[], actions: PanelActions): HTMLEl
           h(
             'a',
             { class: 'item__link', href: s.url },
-            trusted('span', 'item__icon', icon('search', 18)),
+            iconSpan('item__icon', 'search', 18),
             h('span', { class: 'item__body' }, h('span', { class: 'item__name', title: s.url }, s.label)),
           ),
           removeButton('Usuń wyszukiwanie', () => actions.removeSearch(s.id)),

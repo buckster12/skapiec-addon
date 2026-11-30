@@ -4,7 +4,7 @@ import { extractCardProduct, extractProductPage } from '../lib/parse';
 import { SEL } from '../lib/selectors';
 import { favoritesItem } from '../lib/storage';
 import type { ProductRef } from '../lib/types';
-import { icon } from '../ui/icons';
+import { iconSpan } from '../ui/icons';
 import './favorites.css';
 
 /** Atrybut na kontenerach, w których już jest nasz przycisk — chroni przed duplikatami. */
@@ -28,10 +28,7 @@ function createButton(product: ProductRef, variant: 'card' | 'page', isFav: bool
   btn.type = 'button';
   btn.className = `${BTN_CLASS} ${BTN_CLASS}--${variant}`;
   btn.dataset.productId = product.id;
-  const iconEl = document.createElement('span');
-  iconEl.className = 'skp-plus-fav__icon';
-  iconEl.innerHTML = icon('heart', variant === 'card' ? 20 : 18); // stały markup SVG
-  btn.append(iconEl);
+  btn.append(iconSpan('skp-plus-fav__icon', 'heart', variant === 'card' ? 20 : 18));
   if (variant === 'page') {
     const text = document.createElement('span');
     text.className = 'skp-plus-fav__text';

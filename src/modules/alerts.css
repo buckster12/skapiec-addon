@@ -1,0 +1,30 @@
+/* Plakietka „Twój alert” w nagłówku sekcji „Historia cen”. */
+.skp-plus-alert-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 12px;
+  padding: 3px 10px;
+  border-radius: 4px;
+  font-family: Lato, Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.skp-plus-alert-badge__icon {
+  display: inline-flex;
+  line-height: 0;
+}
+
+.skp-plus-alert-badge[data-status='confirmed'] {
+  background: #e3f3df;
+  color: #3e9b29;
+}
+
+.skp-plus-alert-badge[data-status='pending'] {
+  background: #fff6d1;
+  color: #8a6d00;
+}

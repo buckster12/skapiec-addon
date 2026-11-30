@@ -10,8 +10,8 @@ import {
   updateSettings,
 } from '../lib/storage';
 import { DEFAULT_SETTINGS } from '../lib/types';
-import { h, trusted } from './dom';
-import { icon } from './icons';
+import { h } from './dom';
+import { iconSpan } from './icons';
 import panelCss from './panel.css?inline';
 import { TABS, tabView, type PanelActions, type PanelData, type TabId } from './panel-views';
 
@@ -34,7 +34,7 @@ export function mountPanel(signal: AbortSignal): void {
   const launcher = h(
     'button',
     { type: 'button', class: 'launcher', 'aria-haspopup': 'dialog', 'aria-expanded': 'false' },
-    trusted('span', 'icon', icon('user', 18)),
+    iconSpan('icon', 'user', 18),
     h('span', { class: 'launcher__label' }, 'Mój Skąpiec'),
     badge,
   );
@@ -42,7 +42,7 @@ export function mountPanel(signal: AbortSignal): void {
   const tabsEl = h('div', { class: 'tabs', role: 'tablist' });
   const body = h('div', { class: 'panel__body', role: 'tabpanel' });
   const closeBtn = h('button', { type: 'button', class: 'icon-btn', 'aria-label': 'Zamknij', title: 'Zamknij' });
-  closeBtn.append(trusted('span', 'icon', icon('x', 18)));
+  closeBtn.append(iconSpan('icon', 'x', 18));
   const panel = h(
     'div',
     { class: 'panel', role: 'dialog', 'aria-label': 'Mój Skąpiec', hidden: true },
@@ -99,7 +99,7 @@ export function mountPanel(signal: AbortSignal): void {
       'aria-label': 'Ustawienia',
       'aria-selected': String(activeTab === 'settings'),
     });
-    btn.append(trusted('span', 'icon', icon('settings', 18)));
+    btn.append(iconSpan('icon', 'settings', 18));
     btn.addEventListener('click', () => {
       activeTab = 'settings';
       render();

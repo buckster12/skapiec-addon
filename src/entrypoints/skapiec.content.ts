@@ -1,3 +1,4 @@
+import { initAlerts } from '../modules/alerts';
 import { initAutoEmail } from '../modules/auto-email';
 import { initFavorites } from '../modules/favorites';
 import { mountPanel } from '../ui/panel';
@@ -12,5 +13,6 @@ export default defineContentScript({
     mountPanel(ctx.signal);
     void initFavorites(ctx.signal);
     void initAutoEmail(ctx.signal);
+    void initAlerts(ctx.signal);
   },
 });

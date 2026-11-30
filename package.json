@@ -19,13 +19,15 @@
     "test:watch": "vitest",
     "check": "npm run compile && npm run lint && npm run test",
     "postinstall": "wxt prepare",
-    "lint:firefox": "wxt build -b firefox && web-ext lint -s .output/firefox-mv3"
+    "lint:firefox": "wxt build -b firefox && web-ext lint -s .output/firefox-mv3",
+    "e2e:firefox": "wxt build -b firefox && node scripts/e2e-firefox.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "eslint": "^10.16.0",
     "globals": "^17.14.0",
     "happy-dom": "^21.0.4",
+    "puppeteer-core": "^25.19.0",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.74.0",
     "vitest": "^5.1.2",

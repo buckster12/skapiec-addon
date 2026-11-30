@@ -32,6 +32,7 @@ export const SEL = {
     /** Promowana oferta — fallback, gdy lista ofert jeszcze się nie wyrenderowała. */
     bestOfferPrice: '.product-top-section .best-offer .price',
     priceHistory: '.price-history-section',
+    priceHistoryHeader: '.price-history-section__header',
   },
 
   search: {

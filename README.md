@@ -10,7 +10,7 @@ Projekt na własny użytek (lokalna przeglądarka: Firefox, opcjonalnie Chrome).
 |---|---------|--------|
 | 1 | **Ulubione** — dodawanie/usuwanie produktów z listy wyników i strony produktu, osobna lista | ✅ |
 | 2 | **Automatyczny e-mail** — uzupełnianie adresu w formularzu alertu cenowego (bez wysyłania) | ✅ |
-| 3 | **Moje alerty** — lokalny rejestr utworzonych alertów cenowych | ⏳ |
+| 3 | **Moje alerty** — lokalny rejestr utworzonych alertów cenowych | ✅ |
 | 4 | **Zapisane wyszukiwania** — szybki dostęp z popupu | ⏳ |
 | 5 | **Ostatnio oglądane** — historia odwiedzonych produktów (z możliwością wyłączenia) | ⏳ |
 
@@ -35,7 +35,7 @@ Projekt na własny użytek (lokalna przeglądarka: Firefox, opcjonalnie Chrome).
 3. ✅ Panel „Mój Skąpiec”: przycisk w nagłówku strony, przechodzący w pływający przycisk w prawym górnym rogu po przewinięciu; rozwijany panel z zakładkami Ulubione / Alerty / Wyszukiwania / Ostatnie.
 4. ✅ Ulubione — ♡ na kartach (siatka i lista), przycisk na stronie produktu, ostatnia znana cena.
 5. ✅ Automatyczny e-mail — ustawienia (⚙) w panelu, wypełnianie obu wariantów formularza alertu, bez wysyłania.
-6. Moje alerty.
+6. ✅ Moje alerty — zapis po wysłaniu formularza, potwierdzenie/usunięcie z linku w mailu, plakietka przy „Historia cen”.
 7. Zapisane wyszukiwania + popup.
 8. Ostatnio oglądane.
 9. Strona opcji, import/eksport JSON.
@@ -51,6 +51,7 @@ npm run dev:firefox   # Firefox z załadowanym rozszerzeniem i hot-reload
 npm run dev           # to samo dla Chrome
 npm run check         # tsc + ESLint + Vitest
 npm run lint:firefox  # walidacja manifestu i kodu przez web-ext lint
+npm run e2e:firefox -- '<url skapiec.pl>'  # prawdziwy Firefox (headless, czysty profil) + stan UI rozszerzenia
 ```
 
 ## Buildy

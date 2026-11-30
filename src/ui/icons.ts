@@ -24,3 +24,17 @@ export type IconName = keyof typeof ICON_PATHS;
 export function icon(name: IconName, size = 20): string {
   return svg(ICON_PATHS[name], size);
 }
+
+/** Ikona jako węzeł DOM (DOMParser zamiast innerHTML). */
+export function iconNode(name: IconName, size = 20): SVGSVGElement {
+  const doc = new DOMParser().parseFromString(icon(name, size), 'image/svg+xml');
+  return document.importNode(doc.documentElement as unknown as SVGSVGElement, true);
+}
+
+/** `<span class="…">` z ikoną w środku. */
+export function iconSpan(className: string, name: IconName, size = 20): HTMLSpanElement {
+  const span = document.createElement('span');
+  span.className = className;
+  span.append(iconNode(name, size));
+  return span;
+}
