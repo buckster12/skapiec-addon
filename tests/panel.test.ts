@@ -121,3 +121,23 @@ describe('Mój Skąpiec panel', () => {
     expect(document.querySelector(HOST_TAG)).toBeNull();
   });
 });
+
+describe('panel position', () => {
+  it('opens right under the launcher, aligned to its right edge', () => {
+    mountPanel(ac.signal);
+    const { root } = shadow();
+    const launcher = root.querySelector<HTMLButtonElement>('.launcher')!;
+    launcher.getBoundingClientRect = () => ({ top: 20, bottom: 60, left: 800, right: 950, width: 150, height: 40, x: 800, y: 20, toJSON: () => ({}) });
+    Object.defineProperty(document.documentElement, 'clientWidth', { configurable: true, value: 1200 });
+    launcher.click();
+    const panel = root.querySelector<HTMLElement>('.panel')!;
+    expect(panel.style.top).toBe('64px');
+    expect(panel.style.right).toBe('250px');
+  });
+
+  it('host CSS has no transform (it would break position: fixed of the panel)', () => {
+    mountPanel(ac.signal);
+    const css = shadow().root.querySelector('style')!.textContent!;
+    expect(css).not.toMatch(/^\s*transform\s*:/m);
+  });
+});

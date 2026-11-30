@@ -6,6 +6,7 @@ import panelCss from './panel.css?inline';
 import { TABS, tabView, type PanelActions, type PanelData, type TabId } from './panel-views';
 
 export const HOST_TAG = 'skapiec-plus-panel';
+const PANEL_GAP = 4;
 
 /**
  * Przycisk „Mój Skąpiec” + rozwijany panel.
@@ -98,8 +99,11 @@ export function mountPanel(signal: AbortSignal): void {
   const isOpen = () => panel.hidden !== true;
 
   function positionPanel() {
+    // Panel tuż pod przyciskiem, wyrównany do jego prawej krawędzi.
     const r = launcher.getBoundingClientRect();
-    panel.style.top = `${Math.round(r.bottom + 8)}px`;
+    const viewportWidth = document.documentElement.clientWidth || window.innerWidth;
+    panel.style.top = `${Math.round(r.bottom + PANEL_GAP)}px`;
+    panel.style.right = `${Math.max(8, Math.round(viewportWidth - r.right))}px`;
   }
 
   function setOpen(open: boolean) {

@@ -11,10 +11,13 @@
   --yellow: #ffcf00;
 
   all: initial;
+  /* Bez transform! Transform na przodku zmienia układ odniesienia dla position: fixed panelu. */
   position: absolute;
-  top: 50%;
+  top: 0;
+  bottom: 0;
   right: 0;
-  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
   z-index: 5;
   font-family: Lato, Arial, sans-serif;
   font-size: 14px;
@@ -24,8 +27,8 @@
 :host([data-mode='floating']) {
   position: fixed;
   top: 12px;
+  bottom: auto;
   right: 16px;
-  transform: none;
   /* Pod overlayem menu (999999) i modalami (9999999) Skąpca. */
   z-index: 99999;
 }
@@ -98,7 +101,6 @@ button {
 /* ---------- Panel ---------- */
 .panel {
   position: fixed;
-  right: 16px;
   width: 380px;
   max-width: calc(100vw - 32px);
   max-height: min(560px, calc(100vh - 80px));
