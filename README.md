@@ -30,7 +30,7 @@ Projekt na własny użytek (lokalna przeglądarka: Firefox, opcjonalnie Chrome).
 
 ## Plan prac
 
-1. Szkielet projektu (WXT, TypeScript, ESLint, Vitest), pusty content script, build Firefox/Chrome.
+1. ✅ Szkielet projektu (WXT, TypeScript, ESLint, Vitest), pusty content script, build Firefox/Chrome.
 2. Warstwa danych: typy, storage, centralne selektory.
 3. Ulubione.
 4. Automatyczny e-mail.
@@ -39,3 +39,30 @@ Projekt na własny użytek (lokalna przeglądarka: Firefox, opcjonalnie Chrome).
 7. Ostatnio oglądane.
 8. Panel opcji, import/eksport JSON.
 9. Buildy produkcyjne, instalacja w przeglądarce.
+
+## Rozwój
+
+Wymagania: Node.js ≥ 22.
+
+```sh
+npm install           # instaluje zależności i generuje typy WXT (.wxt/)
+npm run dev:firefox   # Firefox z załadowanym rozszerzeniem i hot-reload
+npm run dev           # to samo dla Chrome
+npm run check         # tsc + ESLint + Vitest
+npm run lint:firefox  # walidacja manifestu i kodu przez web-ext lint
+```
+
+## Buildy
+
+```sh
+npm run build:firefox   # → .output/firefox-mv3/
+npm run build           # → .output/chrome-mv3/
+npm run zip:firefox     # paczka .zip do podpisania w AMO
+npm run zip             # paczka .zip dla Chrome
+```
+
+### Instalacja lokalna
+
+- **Chrome / Brave:** `chrome://extensions` → „Tryb dewelopera” → „Załaduj rozpakowane” → `.output/chrome-mv3`.
+- **Firefox (tymczasowo):** `about:debugging#/runtime/this-firefox` → „Załaduj tymczasowy dodatek” → `.output/firefox-mv3/manifest.json`. Znika po restarcie przeglądarki.
+- **Firefox (na stałe):** wymaga podpisu Mozilli (kanał *unlisted*, bez publikacji w katalogu) — opis zostanie dodany w etapie 9.
