@@ -1,0 +1,9 @@
+node_modules/
+.output/
+.wxt/
+dist/
+*.zip
+*.xpi
+.env
+.env.*
+.DS_Store
