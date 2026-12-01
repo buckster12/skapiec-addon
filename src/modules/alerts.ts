@@ -36,11 +36,11 @@ function renderBadge(list: PriceAlert[], productId: string): void {
     return;
   }
   if (!badge) {
-    badge = document.createElement('span');
+    // Osobny wiersz NAD nagłówkiem — nagłówek to flex (h2 + przyciski 14d/3m/6m/1r),
+    // wstawienie do środka rozjeżdżało przyciski.
+    badge = document.createElement('div');
     badge.className = BADGE_CLASS;
-    const title = header.querySelector('h2');
-    if (title) title.after(badge);
-    else header.append(badge);
+    header.before(badge);
   }
   badge.dataset.status = alert.status;
   badge.title = `Alert ustawiony ${new Date(alert.createdAt).toLocaleDateString('pl-PL')} na ${alert.email || 'Twój e-mail'}`;

@@ -35,9 +35,9 @@ Projekt na własny użytek (lokalna przeglądarka: Firefox, opcjonalnie Chrome).
 3. ✅ Panel „Mój Skąpiec”: przycisk w nagłówku strony, przechodzący w pływający przycisk w prawym górnym rogu po przewinięciu; rozwijany panel z zakładkami Ulubione / Alerty / Wyszukiwania / Ostatnie.
 4. ✅ Ulubione — ♡ na kartach (siatka i lista), przycisk na stronie produktu, ostatnia znana cena.
 5. ✅ Automatyczny e-mail — ustawienia (⚙) w panelu, wypełnianie obu wariantów formularza alertu, bez wysyłania.
-6. ✅ Moje alerty — zapis po wysłaniu formularza, potwierdzenie/usunięcie z linku w mailu, plakietka przy „Historia cen”.
+6. ✅ Moje alerty — zapis po wysłaniu formularza, potwierdzenie/usunięcie z linku w mailu, plakietka nad „Historia cen”.
 7. ✅ Zapisane wyszukiwania + popup — przycisk „Zapisz wyszukiwanie” na stronie wyników, popup z wyszukiwarką i tymi samymi zakładkami co panel.
-8. ✅ Ostatnio oglądane.
+8. ✅ Ostatnio oglądane — zapis odwiedzonych stron produktów, usuwanie pojedynczych wpisów, w ⚙ włącznik i limit historii.
 9. Strona opcji, import/eksport JSON.
 10. Buildy produkcyjne, instalacja w przeglądarce.
 

@@ -185,11 +185,12 @@ describe('alerts on the product page', () => {
     ]);
   });
 
-  it('shows a badge next to "Historia cen"', async () => {
+  it('shows a badge in its own row above the "Historia cen" header', async () => {
     await alertsItem.setValue([alert({ status: 'confirmed', targetPrice: 1519.05 })]);
     await initAlerts(ac.signal);
     const badge = document.querySelector('.skp-plus-alert-badge')!;
-    expect(badge.previousElementSibling?.textContent).toBe('Historia cen');
+    expect(badge.nextElementSibling?.classList.contains('price-history-section__header')).toBe(true);
+    expect(badge.parentElement?.classList.contains('price-history-section')).toBe(true);
     expect(badge.textContent).toBe('Twój alert: ≤ 1 519,05 zł · aktywny');
   });
 
