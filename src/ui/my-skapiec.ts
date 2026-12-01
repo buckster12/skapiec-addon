@@ -8,8 +8,9 @@ import {
   updateList,
   updateSettings,
 } from '../lib/storage';
+import { openOptionsPage } from '../lib/messages';
 import { trimRecent } from '../lib/recent';
-import { DEFAULT_SETTINGS } from '../lib/types';
+import { DEFAULT_SETTINGS, type Settings } from '../lib/types';
 import { h } from './dom';
 import { iconSpan } from './icons';
 import { TABS, tabView, type PanelActions, type PanelData, type TabId } from './panel-views';
@@ -34,6 +35,12 @@ export interface MySkapiecOptions {
   onData?: (data: PanelData) => void;
 }
 
+/** Zapis ustawień z panelu/opcji; mniejszy limit od razu przycina historię. */
+export async function saveSettings(patch: Partial<Settings>): Promise<void> {
+  await updateSettings(patch);
+  if (patch.recentLimit !== undefined) await trimRecent(patch.recentLimit);
+}
+
 /**
  * Zakładki Ulubione / Alerty / Wyszukiwania / Ostatnie / ⚙ z danymi ze storage, aktualizowane na żywo.
  * Używane przez panel na stronie i przez popup rozszerzenia.
@@ -56,10 +63,8 @@ export function createMySkapiecView({
     removeSearch: (id) => void updateList(savedSearchesItem, (l) => l.filter((x) => x.id !== id)),
     removeRecent: (id) => void updateList(recentItem, (l) => l.filter((x) => x.id !== id)),
     clearRecent: () => void recentItem.setValue([]),
-    updateSettings: async (patch) => {
-      await updateSettings(patch);
-      if (patch.recentLimit !== undefined) await trimRecent(patch.recentLimit);
-    },
+    updateSettings: (patch) => saveSettings(patch),
+    openOptions: openOptionsPage,
   };
 
   function tabButton(id: TabId, selected: boolean, ...content: (Node | string)[]) {

@@ -22,6 +22,8 @@ export interface PanelActions {
   removeRecent(id: string): void;
   clearRecent(): void;
   updateSettings(patch: Partial<Settings>): Promise<void>;
+  /** Strona opcji (kopia zapasowa); brak — link nie jest pokazywany (np. na samej stronie opcji). */
+  openOptions?: () => void;
 }
 
 /** Zakładki z listami; zakładka ustawień (⚙) jest osobno, bez licznika. */
@@ -204,7 +206,10 @@ export function recentView(list: RecentItem[], settings: Settings, actions: Pane
 
 const EMAIL_RE = /^\S+@\S+\.\S+$/; // ten sam wzorzec co w formularzu Skąpca
 
-export function settingsView(settings: Settings, actions: PanelActions): HTMLElement {
+export function settingsView(
+  settings: Settings,
+  actions: Pick<PanelActions, 'updateSettings' | 'openOptions'>,
+): HTMLElement {
   const status = h('span', { class: 'field__status', 'aria-live': 'polite' });
   const email = h('input', {
     type: 'email',
@@ -283,7 +288,14 @@ export function settingsView(settings: Settings, actions: PanelActions): HTMLEle
       h('label', { class: 'field__label', for: 'skp-plus-recent-limit' }, 'Pamiętaj ostatnich produktów'),
       limit,
     ),
+    actions.openOptions ? optionsLink(actions.openOptions) : null,
   );
+}
+
+function optionsLink(open: () => void): HTMLElement {
+  const btn = h('button', { type: 'button', class: 'link-btn options-link' }, 'Kopia zapasowa (import/eksport JSON) →');
+  btn.addEventListener('click', () => open());
+  return btn;
 }
 
 export function tabView(tab: TabId, data: PanelData, actions: PanelActions): HTMLElement {

@@ -13,6 +13,7 @@ Projekt na własny użytek (lokalna przeglądarka: Firefox, opcjonalnie Chrome).
 | 3 | **Moje alerty** — lokalny rejestr utworzonych alertów cenowych | ✅ |
 | 4 | **Zapisane wyszukiwania** — szybki dostęp z popupu | ✅ |
 | 5 | **Ostatnio oglądane** — historia odwiedzonych produktów (z możliwością wyłączenia) | ✅ |
+| 6 | **Kopia zapasowa** — eksport/import wszystkich danych do pliku JSON (strona opcji) | ✅ |
 
 ## Stack
 
@@ -26,7 +27,7 @@ Projekt na własny użytek (lokalna przeglądarka: Firefox, opcjonalnie Chrome).
 - Minimalne uprawnienia: `storage` + content script tylko dla `skapiec.pl`.
 - Selektory DOM w jednym miejscu (`src/lib/selectors.ts`), oparte na rzeczywistym DOM-ie — patrz [docs/DOM.md](docs/DOM.md).
 - Interfejs po polsku, wygląd zgodny z natywnym UI Skąpca.
-- Import/eksport danych w JSON.
+- Import/eksport danych w JSON (`about:addons` → Skąpiec Plus → Opcje, albo ⚙ w panelu). Plik kopii: `{ app: "skapiec-plus", version: 1, settings, favorites, alerts, savedSearches, recent }`; przy imporcie niepoprawne wpisy i linki spoza skapiec.pl są pomijane.
 
 ## Plan prac
 
@@ -38,7 +39,7 @@ Projekt na własny użytek (lokalna przeglądarka: Firefox, opcjonalnie Chrome).
 6. ✅ Moje alerty — zapis po wysłaniu formularza, potwierdzenie/usunięcie z linku w mailu, plakietka nad „Historia cen”.
 7. ✅ Zapisane wyszukiwania + popup — przycisk „Zapisz wyszukiwanie” na stronie wyników, popup z wyszukiwarką i tymi samymi zakładkami co panel.
 8. ✅ Ostatnio oglądane — zapis odwiedzonych stron produktów, usuwanie pojedynczych wpisów, w ⚙ włącznik i limit historii.
-9. Strona opcji, import/eksport JSON.
+9. ✅ Strona opcji — ustawienia, liczniki danych, eksport do JSON, import (dołącz / zastąp) z walidacją pliku, usuwanie wszystkich danych. Otwierana z ⚙ w panelu i popupie (link z content scriptu idzie przez skrypt w tle).
 10. Buildy produkcyjne, instalacja w przeglądarce.
 
 ## Rozwój

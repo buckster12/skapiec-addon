@@ -1,0 +1,186 @@
+/* Strona opcji — kolory i komponenty jak w panelu (ui/panel.css). */
+:root {
+  --primary: #0c6ff9;
+  --secondary: #084690;
+  --text: #1c2839;
+  --muted: #6e7687;
+  --border: #d3d7de;
+  --bg: #f7f8fa;
+  --red: #da3c0c;
+  --green: #3e9b29;
+  --yellow: #ffcf00;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Lato, Arial, sans-serif;
+  font-size: 14px;
+}
+
+#app {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 0 16px 40px;
+}
+
+.page-header {
+  margin: 0 -16px 20px;
+  padding: 24px 16px;
+  border-bottom: 3px solid var(--yellow);
+  background: var(--secondary);
+  color: #fff;
+}
+
+.page-header h1 {
+  margin: 0 0 4px;
+  font-size: 22px;
+}
+
+.page-header p {
+  margin: 0;
+  opacity: 0.85;
+}
+
+.card {
+  margin-bottom: 16px;
+  padding: 4px 0 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.card__title {
+  margin: 0;
+  padding: 14px 16px 0;
+  color: var(--secondary);
+  font-size: 16px;
+}
+
+.card > :not(.card__title, .settings-box) {
+  margin-left: 16px;
+  margin-right: 16px;
+}
+
+.counts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 8px;
+  padding: 0;
+  margin-top: 14px;
+  list-style: none;
+}
+
+.counts li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.counts__value {
+  color: var(--text);
+  font-size: 20px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.actions--end {
+  justify-content: flex-end;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.import {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 18px;
+  padding: 0;
+  border: 0;
+}
+
+.import legend {
+  margin-bottom: 10px;
+  padding: 0;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  height: 38px;
+  padding: 0 16px;
+  border: 1px solid var(--primary);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--primary);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: #eef4ff;
+}
+
+.btn--primary {
+  background: var(--primary);
+  color: #fff;
+}
+
+.btn--primary:hover {
+  background: var(--secondary);
+}
+
+.btn--danger {
+  border-color: var(--red);
+  color: var(--red);
+}
+
+.btn--danger:hover {
+  background: #fdeee9;
+}
+
+input:focus-visible + .btn,
+.btn:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.status {
+  min-height: 20px;
+  margin-top: 12px;
+  margin-bottom: 0;
+}
+
+.status--ok {
+  color: var(--green);
+}
+
+.status--error {
+  color: var(--red);
+}
+
+.privacy {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
