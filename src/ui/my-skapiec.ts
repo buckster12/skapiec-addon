@@ -8,6 +8,7 @@ import {
   updateList,
   updateSettings,
 } from '../lib/storage';
+import { trimRecent } from '../lib/recent';
 import { DEFAULT_SETTINGS } from '../lib/types';
 import { h } from './dom';
 import { iconSpan } from './icons';
@@ -53,8 +54,12 @@ export function createMySkapiecView({
     removeFavorite: (id) => void updateList(favoritesItem, (l) => l.filter((x) => x.id !== id)),
     removeAlert: (id) => void updateList(alertsItem, (l) => l.filter((x) => x.id !== id)),
     removeSearch: (id) => void updateList(savedSearchesItem, (l) => l.filter((x) => x.id !== id)),
+    removeRecent: (id) => void updateList(recentItem, (l) => l.filter((x) => x.id !== id)),
     clearRecent: () => void recentItem.setValue([]),
-    updateSettings: async (patch) => void (await updateSettings(patch)),
+    updateSettings: async (patch) => {
+      await updateSettings(patch);
+      if (patch.recentLimit !== undefined) await trimRecent(patch.recentLimit);
+    },
   };
 
   function tabButton(id: TabId, selected: boolean, ...content: (Node | string)[]) {

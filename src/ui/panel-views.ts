@@ -1,4 +1,5 @@
 import { formatPrice } from '../lib/parse';
+import { RECENT_LIMITS } from '../lib/recent';
 import type { AlertStatus, Favorite, PriceAlert, RecentItem, SavedSearch, Settings } from '../lib/types';
 import { h } from './dom';
 import { formatDate, relativeTime } from './format';
@@ -18,6 +19,7 @@ export interface PanelActions {
   removeFavorite(id: string): void;
   removeAlert(id: string): void;
   removeSearch(id: string): void;
+  removeRecent(id: string): void;
   clearRecent(): void;
   updateSettings(patch: Partial<Settings>): Promise<void>;
 }
@@ -156,13 +158,17 @@ export function searchesView(list: SavedSearch[], actions: PanelActions): HTMLEl
   );
 }
 
-export function recentView(list: RecentItem[], actions: PanelActions): HTMLElement {
-  if (!list.length) return empty('Historia jest pusta.');
+export function recentView(list: RecentItem[], settings: Settings, actions: PanelActions): HTMLElement {
+  const off = settings.trackRecent
+    ? null
+    : h('p', { class: 'notice' }, 'Zapisywanie historii jest wyłączone — włączysz je w ustawieniach (⚙).');
+  if (!list.length) return off ?? empty('Historia jest pusta. Tu pojawią się produkty, które oglądasz na Skąpcu.');
   const clear = h('button', { type: 'button', class: 'link-btn' }, 'Wyczyść historię');
   clear.addEventListener('click', () => actions.clearRecent());
   return h(
     'div',
     {},
+    off,
     h(
       'ul',
       { class: 'list' },
@@ -188,6 +194,7 @@ export function recentView(list: RecentItem[], actions: PanelActions): HTMLEleme
                 ),
               ),
             ),
+            removeButton('Usuń z historii', () => actions.removeRecent(r.id)),
           ),
         ),
     ),
@@ -228,6 +235,16 @@ export function settingsView(settings: Settings, actions: PanelActions): HTMLEle
   const autoFill = h('input', { type: 'checkbox', id: 'skp-plus-autofill', checked: settings.autoFillEmail });
   autoFill.addEventListener('change', () => void actions.updateSettings({ autoFillEmail: autoFill.checked }));
 
+  const track = h('input', { type: 'checkbox', id: 'skp-plus-track-recent', checked: settings.trackRecent });
+  track.addEventListener('change', () => void actions.updateSettings({ trackRecent: track.checked }));
+
+  const limit = h(
+    'select',
+    { class: 'select', id: 'skp-plus-recent-limit', 'aria-label': 'Limit historii' },
+    ...RECENT_LIMITS.map((n) => h('option', { value: String(n), selected: n === settings.recentLimit }, String(n))),
+  );
+  limit.addEventListener('change', () => void actions.updateSettings({ recentLimit: Number(limit.value) }));
+
   return h(
     'div',
     { class: 'settings' },
@@ -249,6 +266,23 @@ export function settingsView(settings: Settings, actions: PanelActions): HTMLEle
         h('small', {}, 'Formularz nigdy nie jest wysyłany automatycznie.'),
       ),
     ),
+    h(
+      'label',
+      { class: 'check' },
+      track,
+      h(
+        'span',
+        {},
+        'Zapisuj ostatnio oglądane produkty',
+        h('small', {}, 'Historia jest przechowywana tylko w tej przeglądarce.'),
+      ),
+    ),
+    h(
+      'div',
+      { class: 'field field--inline' },
+      h('label', { class: 'field__label', for: 'skp-plus-recent-limit' }, 'Pamiętaj ostatnich produktów'),
+      limit,
+    ),
   );
 }
 
@@ -261,7 +295,7 @@ export function tabView(tab: TabId, data: PanelData, actions: PanelActions): HTM
     case 'searches':
       return searchesView(data.searches, actions);
     case 'recent':
-      return recentView(data.recent, actions);
+      return recentView(data.recent, data.settings, actions);
     case 'settings':
       return settingsView(data.settings, actions);
   }
