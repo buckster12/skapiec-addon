@@ -45,6 +45,8 @@ try {
     console.log(`click ${sel}:`, ok ? 'ok' : 'NOT FOUND');
     await new Promise((r) => setTimeout(r, 500));
   }
+  // Klik mógł przejść na inną stronę — dajemy jej czas na załadowanie i content script.
+  if (clicks.length) await new Promise((r) => setTimeout(r, waitMs));
 
   const state = await page.evaluate(() => {
     const host = document.querySelector('skapiec-plus-panel');

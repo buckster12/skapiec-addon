@@ -75,7 +75,7 @@ describe('parseBackup', () => {
           null,
         ],
         alerts: [alert('5'), { ...alert('6'), status: 'weird' }],
-        settings: { email: ' x@y.pl ', recentLimit: -5, autoFillEmail: 'yes' },
+        settings: { email: ' x@y.pl ', recentLimit: 'lots', autoFillEmail: 'yes' },
       }),
     );
     expect(backup.favorites.map((f) => f.id)).toEqual(['1', '4']);
@@ -84,6 +84,15 @@ describe('parseBackup', () => {
     expect(skipped).toBe(5);
     expect(backup.settings).toEqual({ email: 'x@y.pl', autoFillEmail: true, trackRecent: true, recentLimit: 50 });
     expect(backup.savedSearches).toEqual([]);
+  });
+
+  it('resolves relative images and snaps the history limit to the allowed values', () => {
+    const { backup } = parseBackup(
+      file({ recent: [{ ...rec('1', 1), image: '/img/a.jpg' }], settings: { recentLimit: 70 } }),
+    );
+    expect(backup.recent[0]!.image).toBe('https://www.skapiec.pl/img/a.jpg');
+    expect(backup.settings.recentLimit).toBe(50);
+    expect(parseBackup(file({ settings: { recentLimit: 5000 } })).backup.settings.recentLimit).toBe(200);
   });
 });
 

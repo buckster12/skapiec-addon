@@ -1,4 +1,5 @@
-import { recordView } from './recent';
+import { RECENT_LIMITS, recordView } from './recent';
+import { URLS } from './selectors';
 import {
   alertsItem,
   favoritesItem,
@@ -90,14 +91,21 @@ function skapiecUrl(v: unknown): string | undefined {
   }
 }
 
-/** Zdjęcia mogą być z CDN Skąpca, więc tylko https. */
+/** Zdjęcia są na CDN (ocdn.eu), więc dowolny host — ale tylko https; względne liczone od skapiec.pl. */
 function httpsUrl(v: unknown): string | undefined {
-  if (!str(v)) return undefined;
+  if (!str(v) || !v) return undefined;
   try {
-    return new URL(v).protocol === 'https:' ? v : undefined;
+    const url = new URL(v, URLS.origin);
+    return url.protocol === 'https:' ? url.href : undefined;
   } catch {
     return undefined;
   }
+}
+
+/** Limit historii jak w ustawieniach (20/50/100/200) — najbliższa dozwolona wartość. */
+function recentLimit(v: unknown): number {
+  if (!num(v)) return DEFAULT_SETTINGS.recentLimit;
+  return RECENT_LIMITS.reduce((best, n) => (Math.abs(n - v) < Math.abs(best - v) ? n : best));
 }
 
 function product(o: Obj) {
@@ -156,10 +164,7 @@ function settings(v: unknown): Settings {
     email: str(o.email) ? o.email.trim() : DEFAULT_SETTINGS.email,
     autoFillEmail: typeof o.autoFillEmail === 'boolean' ? o.autoFillEmail : DEFAULT_SETTINGS.autoFillEmail,
     trackRecent: typeof o.trackRecent === 'boolean' ? o.trackRecent : DEFAULT_SETTINGS.trackRecent,
-    recentLimit:
-      num(o.recentLimit) && o.recentLimit >= 1 && o.recentLimit <= 1000
-        ? Math.round(o.recentLimit)
-        : DEFAULT_SETTINGS.recentLimit,
+    recentLimit: recentLimit(o.recentLimit),
   };
 }
 
